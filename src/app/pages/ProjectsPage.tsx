@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Github, ExternalLink, X } from "lucide-react";
 import { featuredProjects, otherProjects } from "../../data/portfolio-data";
@@ -148,7 +148,7 @@ function ProjectCard({ p, i, onClick }: { p: typeof featuredProjects[0]; i: numb
 
 export function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState<typeof featuredProjects[0] | null>(null);
-  const [active, setActive] = useState<"Full-Stack" | "AI">("Full-Stack");
+  const [active, setActive] = useState<"All" | "Full-Stack" | "AI">("All");
 
   // Lock background scroll + close on Escape while the modal is open (mobile:
   // prevents the page scrolling behind the full-screen overlay).
@@ -168,7 +168,12 @@ export function ProjectsPage() {
 
   const allProjects = [...featuredProjects, ...otherProjects];
   const byNumber = (a: typeof featuredProjects[0], b: typeof featuredProjects[0]) => Number(a.number) - Number(b.number);
-  const visible = allProjects.filter((p) => p.category === active).sort(byNumber);
+  const visible = allProjects
+    .filter((p) => {
+      if (active === "All") return true;
+      return p.category === active || p.category.includes(active);
+    })
+    .sort(byNumber);
 
   return (
     <div className="min-h-screen pt-20 pb-24 px-5 sm:px-6">
@@ -191,6 +196,7 @@ export function ProjectsPage() {
           style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
         >
           {[
+            { key: "All", label: "All" },
             { key: "Full-Stack", label: "Full Stack" },
             { key: "AI", label: "AI Projects" },
           ].map((c) => (
@@ -199,7 +205,7 @@ export function ProjectsPage() {
               type="button"
               role="tab"
               aria-selected={active === c.key}
-              onClick={() => setActive(c.key as "Full-Stack" | "AI")}
+              onClick={() => setActive(c.key as "All" | "Full-Stack" | "AI")}
               className="h-10 px-5 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200"
               style={
                 active === c.key

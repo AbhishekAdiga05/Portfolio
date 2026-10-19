@@ -1,4 +1,4 @@
-﻿export const personalInfo = {
+export const personalInfo = {
   firstName: "Abhishek",
   lastName: "Adiga",
   role: "Full-Stack Developer & AI Tools Enthusiast",
@@ -9,7 +9,7 @@
 
 export const aboutInfo = {
   intro:
-    "I'm Abhishek Adiga, an Information Science engineering student and developer who enjoys building full-stack applications and experimenting with new technology. My main stack is React, Next.js, TypeScript, and Node.js. I also spend a lot of time exploring AI and LLMs, especially how they can make the way we build software a little better.",
+    "I'm Abhishek Adiga, an Information Science Engineering student and self-taught developer passionate about building practical, user-focused applications. I work primarily with React, Next.js, TypeScript, and Node.js to develop modern full-stack solutions. Beyond web development, I'm exploring AI and Large Language Models (LLMs), experimenting with ways to bring intelligent features into real-world applications. I enjoy learning new technologies, solving problems, and turning ideas into working products.",
   secondary: "",
   degree: "B.Tech in Information Science & Engineering",
   university: "Sahyadri College of Engineering and Management",
@@ -70,11 +70,31 @@ export const skillCategories = [
   },
   {
     label: "AI & DevOps",
-    skills: ["LangChain", "OpenRouter", "Docker", "AWS", "Git", "Postman"],
+    skills: ["LangChain", "Hugging Face", "Docker", "AWS", "Git", "Postman"],
   },
 ];
 
 export const featuredProjects = [
+  {
+  title: "StemNet",
+  subtitle: "Stem Cell Donor Matching & Healthcare Management Platform",
+  description:
+    "A full-stack healthcare platform for donor-patient matching, medical record management, transplant coordination, and an AI-powered assistant using RAG.",
+  image: "/images/stemnet.png",
+  category: "Full-Stack & AI",
+  tags: [
+    "Next.js",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "RAG",
+    "Gemini AI",
+    "Docker",
+  ],
+  github: "https://github.com/Vijeth-Kumar-18/StemNet.git",
+  live: "https://stemnet.vercel.app/",
+  number: "01",
+},
   {
   title: "NexPrice",
   subtitle: "Product Price Tracking & Market Intelligence Platform",
@@ -106,12 +126,12 @@ export const featuredProjects = [
       "TypeScript",
       "Prisma",
       "PostgreSQL",
-      "OpenRouter",
+      "Hugging Face",
       "Tailwind CSS",
     ],
     github: "https://github.com/AbhishekAdiga05/NeonChat",
     live: "https://aither-chat.vercel.app/",
-    number: "01",
+    number: "02",
   },
   {
     title: "CodeForge",
@@ -303,6 +323,42 @@ export const certifications = [
   },
 ];
 
+export type Achievement = {
+  id: string;
+  title: string;
+  award: string;
+  event: string;
+  category: string;
+  description: string;
+  certificateUrl: string;
+  date?: string;
+};
+
+export const achievements: Achievement[] = [
+  {
+    id: "anvesh-2026",
+    title: "1st Place – ANVESH 2026 Technical Paper Presentation",
+    award: "1st Place",
+    event: "ANVESH 2026",
+    category: "IEEE Activities",
+    description:
+      "Secured first place in the ANVESH 2026 Technical Paper Presentation competition conducted under IEEE activities, recognizing technical knowledge, research, and presentation skills.",
+    certificateUrl: "https://drive.google.com/file/d/1_Ur0htYerHdwxt2QcwKxDknbjpvwOWl6/view?usp=sharing",
+    date: "2026",
+  },
+  {
+    id: "techvision",
+    title: "2nd Place – TechVision Project Exhibition",
+    award: "2nd Place",
+    event: "TechVision",
+    category: "Department Level",
+    description:
+      "Secured second place in the department-level TechVision Project Exhibition for presenting an innovative project and demonstrating technical skills.",
+    certificateUrl: "https://drive.google.com/file/d/1aIRRMJryDIi9ND5cMZJpXS25lgC8wJa2/view?usp=sharing",
+    date: "2026",
+  },
+];
+
 export const education = [
   {
     logo: "/images/logos/SCEM.jpg",
@@ -343,125 +399,4 @@ export const highlights = [
   { value: 6, suffix: "+", label: "Certifications" },
 ];
 
-// A blog post's body is a list of content blocks — paragraphs, headings, lists,
-// and pull-quotes. Inline `**bold**` markers are supported in block text.
-export type BlogBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "quote"; text: string };
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  tags: string[];
-  content: BlogBlock[];
-  draft?: boolean;
-};
-
-// Posts render on the dedicated /blog page; the home page only teases the latest one.
-export const blogPosts: BlogPost[] = [
-  {
-    slug: "how-ai-changed-the-way-i-learn-and-build",
-    title: "How AI Changed the Way I Learn and Build",
-    excerpt:
-      "Some of the most useful things I’ve learned as a student didn’t come from a classroom. AI has helped me explore those things, experiment more, and learn by actually building.",
-    date: "Aug 10, 2026",
-    readTime: "3 min read",
-    tags: ["AI", "Learning", "Development"],
-    content: [
-      {
-        type: "paragraph",
-        text: "As a college student, I've realized that there is a lot more to learn than what we get taught in class.",
-      },
-      {
-        type: "paragraph",
-        text: "New frameworks, tools, technologies, projects, interviews, and even basic things like how to actually build something. Most of the time, we have to explore these things ourselves.",
-      },
-      {
-        type: "paragraph",
-        text: "That's where AI has become a big part of my daily workflow.",
-      },
-      {
-        type: "paragraph",
-        text: "I use it almost every day while coding, learning something new, debugging projects, exploring ideas, or simply when I don't know where to start.",
-      },
-      {
-        type: "paragraph",
-        text: "When I first started using AI, I mostly used it to get answers. If my code didn't work, I would paste it into ChatGPT and ask for a fix.",
-      },
-      {
-        type: "paragraph",
-        text: "It was fast, but I slowly realized that getting the answer doesn't always mean I learned something.",
-      },
-      {
-        type: "paragraph",
-        text: "So I changed how I use it.",
-      },
-      {
-        type: "paragraph",
-        text: "**1. I use AI when I don't know where to start**",
-      },
-      {
-        type: "paragraph",
-        text: "Sometimes I want to learn a new technology or build something I've never built before. Instead of spending hours feeling lost, I use AI to understand the basics and figure out what I should explore first.",
-      },
-      {
-        type: "paragraph",
-        text: "**2. I use AI to understand things college doesn't cover**",
-      },
-      {
-        type: "paragraph",
-        text: "There are many things I have learned outside my college syllabus — new tools, frameworks, APIs, deployment, AI, and different ways of building projects.",
-      },
-      {
-        type: "paragraph",
-        text: "AI makes it easier to ask questions whenever I'm curious and keep learning beyond what is taught in class.",
-      },
-      {
-        type: "paragraph",
-        text: "**3. I try things myself, then use AI when I'm stuck**",
-      },
-      {
-        type: "paragraph",
-        text: "I don't want AI to do everything for me. I usually try first, make mistakes, and then ask AI to explain what went wrong or why my approach isn't working.",
-      },
-      {
-        type: "paragraph",
-        text: "For me, **\"Why doesn't my approach work?\"** is much more useful than **\"Give me the correct code.\"**",
-      },
-      {
-        type: "paragraph",
-        text: "**4. I use AI to explore and experiment**",
-      },
-      {
-        type: "paragraph",
-        text: "One of my favorite things about AI is that I can ask almost anything. I can explore a new tool, compare technologies, brainstorm a project, understand an error, or try an idea just because I'm curious.",
-      },
-      {
-        type: "paragraph",
-        text: "Not everything I try works. Sometimes I spend time on a tool and later realize I didn't need it. But that experimentation is also part of learning.",
-      },
-      {
-        type: "paragraph",
-        text: "I still check documentation, write my own code, test things, make mistakes, and figure things out myself. AI is just another tool in that process.",
-      },
-      {
-        type: "paragraph",
-        text: "For me, that's the biggest change.",
-      },
-      {
-        type: "paragraph",
-        text: "College gives me the foundation, but learning doesn't stop in the classroom. AI makes it much easier to explore things on my own and turn curiosity into something I can actually build.",
-      },
-      {
-        type: "paragraph",
-        text: "**I don't use AI to learn less. I use it to explore more.**",
-      }
-    ]
-  }
-];
 

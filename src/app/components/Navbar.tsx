@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Experience", to: "experience" },
   { label: "Projects", to: "projects" },
   { label: "Skills", to: "skills" },
-  { label: "Blog", to: "blog" },
   { label: "Contact", to: "contact" },
 ];
 
@@ -149,11 +148,6 @@ export function Navbar() {
     // overflow:hidden effect (flushed after this handler) blocks window.scrollTo.
     document.body.style.overflow = "";
     setMenuOpen(false);
-    // Blog lives on its own page — the nav link goes there instead of a section.
-    if (id === "blog") {
-      if (location.pathname !== "/blog") navigate("/blog");
-      return;
-    }
     if (location.pathname !== "/") {
       navigate("/");
       scrollToSectionAfterNav(id);

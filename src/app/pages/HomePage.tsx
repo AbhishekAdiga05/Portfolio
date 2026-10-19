@@ -8,7 +8,6 @@ import { FeaturedProjectsSection } from "../components/sections/FeaturedProjects
 import { SkillsSection } from "../components/sections/SkillsSection";
 import { CertificationsSection } from "../components/sections/CertificationsSection";
 import { EducationSection } from "../components/sections/EducationSection";
-import { BlogSection } from "../components/sections/BlogSection";
 import { ContactSection } from "../components/sections/ContactSection";
 import { Seo } from "../components/Seo";
 
@@ -26,7 +25,6 @@ export function HomePage() {
       <SkillsSection />
       <CertificationsSection />
       <EducationSection />
-      <BlogSection />
       <ContactSection />
     </>
   );

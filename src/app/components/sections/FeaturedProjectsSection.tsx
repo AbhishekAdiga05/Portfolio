@@ -6,8 +6,7 @@ import { Button } from "../ui/Button";
 
 // Showcase picks — the three strongest, most representative projects.
 // Syncverse (AI collab), Aither (AI chat) and NexPrice (full-stack) show
-// the range without repeating similar builds.
-const SHOWCASE = ["Syncverse", "Aither", "NexPrice"] as const;
+const SHOWCASE = ["StemNet", "Syncverse", "Aither", "NexPrice"] as const;
 
 function EditorialRow({ p, i }: { p: (typeof featuredProjects)[0]; i: number }) {
   const reversed = i % 2 === 1;

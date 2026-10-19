@@ -1,12 +1,11 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { Home, FolderGit2, PenLine, FileText } from "lucide-react";
+import { Home, FolderGit2, FileText } from "lucide-react";
 import { Seo } from "../components/Seo";
 
 const links = [
   { to: "/", label: "Home", icon: Home },
   { to: "/projects", label: "Projects", icon: FolderGit2 },
-  { to: "/blog", label: "Blog", icon: PenLine },
   { to: "/resume", label: "Resume", icon: FileText },
 ];
 
