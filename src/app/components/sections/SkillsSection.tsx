@@ -1,7 +1,23 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useMemo, useState } from "react";
-import { ExternalLink, X } from "lucide-react";
-import { skillCategories, featuredProjects, otherProjects } from "../../../data/portfolio-data";
+import {
+  ExternalLink,
+  X,
+  Bot,
+  BrainCircuit,
+  Cpu,
+  Database,
+  FileSearch,
+  GitFork,
+  Globe,
+  Layers,
+  Link2,
+  Plug,
+  Sparkles,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
+import { skillCategories, allProjects, type Project } from "../../../data/portfolio-data";
 import { SectionHeading } from "../ui/SectionHeading";
 import { usePrefersReducedMotion } from "../ui/ScrollReveal";
 
@@ -19,10 +35,13 @@ const getIconUrl = (tech: string) => {
     "FastAPI": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
     "MongoDB": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
     "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+    "SQLite": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
     "Supabase": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg",
     "Tailwind CSS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
     "Framer Motion": "https://cdn.simpleicons.org/framer/ffffff",
     "LangChain": "https://cdn.simpleicons.org/langchain/ffffff",
+    "LangGraph": "https://cdn.simpleicons.org/langgraph/ffffff",
+    "ChromaDB": "/images/logos/chromadb.svg",
     "Hugging Face": "/images/logos/huggingface.svg",
     "OpenRouter": "/images/logos/huggingface.svg",
     "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
@@ -30,17 +49,37 @@ const getIconUrl = (tech: string) => {
     "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
     "GitHub": "https://cdn.simpleicons.org/github/ffffff",
     "Postman": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
+    "Streamlit": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg",
   };
   return map[tech] || null;
+};
+
+const getFallbackIcon = (tech: string): LucideIcon => {
+  const map: Record<string, LucideIcon> = {
+    "LangChain": Link2,
+    "LangGraph": GitFork,
+    "RAG": FileSearch,
+    "LLMs": BrainCircuit,
+    "Large Language Models (LLMs)": BrainCircuit,
+    "AI Agents": Bot,
+    "Prompt Engineering": Terminal,
+    "LLM API Integration": Plug,
+    "ChromaDB": Layers,
+    "Vector Databases": Database,
+    "Embeddings": Sparkles,
+    "REST APIs": Globe,
+  };
+  return map[tech] || Cpu;
 };
 
 // One accent hue per category — breaks up the all-purple monotone and makes
 // each group scannable at a glance.
 const categoryAccents: Record<string, string> = {
-  Languages: "#5C95FF",
-  Frontend: "#7C6CF4",
-  Backend: "#22C55E",
-  "AI & DevOps": "#F59E0B",
+  "Programming Languages": "#5C95FF",
+  "AI & Agentic AI": "#7C6CF4",
+  "Databases & Vector Search": "#22C55E",
+  "Web & Backend Development": "#38BDF8",
+  "Developer Tools": "#F59E0B",
 };
 
 // A single "2D box" tile — flat face with a solid bottom edge (box thickness),
@@ -63,6 +102,8 @@ function TechBox({
 }) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const iconUrl = getIconUrl(tech);
+  const [imgFailed, setImgFailed] = useState(false);
+  const FallbackIcon = getFallbackIcon(tech);
 
   return (
     <motion.button
@@ -108,12 +149,16 @@ function TechBox({
 
       {/* Icon */}
       <span className="h-7 w-7 flex items-center justify-center">
-        {iconUrl ? (
-          <img src={iconUrl} alt={tech} className="w-full h-full object-contain" loading="lazy" />
+        {iconUrl && !imgFailed ? (
+          <img
+            src={iconUrl}
+            alt={tech}
+            className="w-full h-full object-contain"
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+          />
         ) : (
-          <span className="text-sm font-bold" style={{ color: accent }}>
-            {tech.slice(0, 2)}
-          </span>
+          <FallbackIcon size={24} strokeWidth={1.8} style={{ color: accent }} />
         )}
       </span>
 
@@ -212,13 +257,12 @@ export function SkillsSection() {
   // selected tile can show proof ("NexPrice & Aither" etc.) instead of a bare claim.
   const techProjects = useMemo(() => {
     const map = new Map<string, { title: string; live: string }[]>();
-    const add = (p: (typeof featuredProjects)[0]) =>
+    const add = (p: Project) =>
       p.tags.forEach((t) => {
         const entry = { title: p.title, live: p.live };
         map.set(t, [...(map.get(t) ?? []), entry]);
       });
-    featuredProjects.forEach(add);
-    otherProjects.forEach(add);
+    allProjects.forEach(add);
     return map;
   }, []);
 
@@ -229,8 +273,9 @@ export function SkillsSection() {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="mb-16 sm:mb-20">
 <SectionHeading
+          eyebrow="04 · Capabilities"
           title={<>Tech <span className="font-serif-accent">Stack</span></>}
-          description="Technologies I work with to build modern applications."
+          description="Technologies and frameworks I use to build AI systems, agentic workflows, and full-stack applications."
           />
         </div>
 

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { MapPin, Sparkles, Zap, Layers, Briefcase, Download } from "lucide-react";
 import { personalInfo, aboutInfo, resumeLink } from "../../../data/portfolio-data";
@@ -83,6 +83,7 @@ export function AboutSection() {
         {/* Centered Heading */}
         <div className="text-center mb-16 sm:mb-20">
 <SectionHeading 
+            eyebrow="01 · Profile"
             title={<>About <span className="font-serif-accent">Me</span></>}
             
           />

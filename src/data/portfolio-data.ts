@@ -1,7 +1,7 @@
 export const personalInfo = {
   firstName: "Abhishek",
   lastName: "Adiga",
-  role: "Full-Stack Developer & AI Tools Enthusiast",
+  role: "Full-Stack Developer & Aspiring Agentic AI Developer",
   profilePhoto: "/images/profile.png",
   openToWork: true,
   availabilityDate: "2027",
@@ -9,23 +9,23 @@ export const personalInfo = {
 
 export const aboutInfo = {
   intro:
-    "I'm Abhishek Adiga, an Information Science Engineering student and self-taught developer passionate about building practical, user-focused applications. I work primarily with React, Next.js, TypeScript, and Node.js to develop modern full-stack solutions. Beyond web development, I'm exploring AI and Large Language Models (LLMs), experimenting with ways to bring intelligent features into real-world applications. I enjoy learning new technologies, solving problems, and turning ideas into working products.",
+    "I'm Abhishek Adiga, a self-taught developer and final-year Information Science and Engineering student interested in full-stack development and Generative AI. I enjoy building web applications and exploring how LLMs and AI agents can make them more intelligent. I've worked on projects using Python, RAG, LangChain, and LLMs, and I'm currently exploring Agentic AI and LangGraph to build smarter, AI-powered applications.",
   secondary: "",
   degree: "B.Tech in Information Science & Engineering",
   university: "Sahyadri College of Engineering and Management",
   graduationYear: "2023 - 2027",
   CGPA: "8.0 / 10.0",
   location: "Udupi, Karnataka, India",
-  locationDetail: "Open to internships & entry-level roles",
-  yearsExperience: "2+ Years Building",
-  experienceDetail: "Projects · DSA · AI Integration",
+  locationDetail: "Open to AI & Software internships",
+  yearsExperience: "3+ Years Building",
+  experienceDetail: "AI Agents · RAG · Full-Stack",
   interests: [
-    "Full-Stack Development",
-    "Low level System Design",
-    "AI Tools & Integration",
-    "Data Structures & Algorithms",
-    "Open Source",
-    "Problem Solving",
+    "Agentic AI",
+    "RAG & Vector Search",
+    "LLM Applications",
+    "Workflow Automation",
+    "Full-Stack Engineering",
+    "System Design",
   ],
 };
 
@@ -57,63 +57,130 @@ export const experiences = [
 
 export const skillCategories = [
   {
-    label: "Languages",
-    skills: ["Java", "Python", "JavaScript", "TypeScript", "C++"],
+    label: "Programming Languages",
+    skills: ["Python", "JavaScript", "TypeScript", "Java"],
   },
   {
-    label: "Frontend",
-    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    label: "AI & LLM Frameworks",
+    skills: [
+      "LangChain",
+      "LangGraph",
+      "Hugging Face",
+      "Groq",
+    ],
   },
   {
-    label: "Backend",
-    skills: ["Node.js", "Express.js", "FastAPI", "PostgreSQL", "MongoDB"],
+    label: "Databases",
+    skills: [
+      "ChromaDB",
+      "PostgreSQL",
+      "MongoDB",
+      "SQLite",
+    ],
   },
   {
-    label: "AI & DevOps",
-    skills: ["LangChain", "Hugging Face", "Docker", "AWS", "Git", "Postman"],
+    label: "Web Development",
+    skills: [
+      "Next.js",
+      "React",
+      "Node.js",
+      "FastAPI",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    label: "Tools & Platforms",
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Streamlit",
+    ],
   },
 ];
 
-export const featuredProjects = [
+export type ProjectCategory = "AI" | "Full-Stack";
+
+export interface Project {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  category: ProjectCategory;
+  tags: string[];
+  github: string;
+  live: string;
+  number: string;
+  featured?: boolean;
+}
+
+export const aiProjects: Project[] = [
   {
-  title: "StemNet",
-  subtitle: "Stem Cell Donor Matching & Healthcare Management Platform",
-  description:
-    "A full-stack healthcare platform for donor-patient matching, medical record management, transplant coordination, and an AI-powered assistant using RAG.",
-  image: "/images/stemnet.png",
-  category: "Full-Stack & AI",
-  tags: [
-    "Next.js",
-    "React",
-    "Node.js",
-    "PostgreSQL",
-    "RAG",
-    "Gemini AI",
-    "Docker",
-  ],
-  github: "https://github.com/Vijeth-Kumar-18/StemNet.git",
-  live: "https://stemnet.vercel.app/",
-  number: "01",
-},
+    title: "IntervueAI",
+    subtitle: "AI-Powered Technical Interview Practice Platform",
+    description:
+      "A full-stack AI interview platform that conducts personalized mock interviews based on resumes and job descriptions, featuring multi-turn conversations, voice interaction, adaptive difficulty, RAG-based context retrieval, and structured performance scorecards.",
+    image: "/images/IntervueAI.png",
+    category: "AI",
+    tags: [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "ChromaDB",
+      "RAG",
+      "Groq",
+      "Next.js",
+      "TypeScript",
+      "ElevenLabs",
+      "Neon PostgreSQL",
+      "Better Auth",
+    ],
+    github: "https://github.com/AbhishekAdiga05/IntervueAI.git",
+    live: "https://intervueai-app.vercel.app/",
+    number: "01",
+    featured: true,
+  },
   {
-  title: "NexPrice",
-  subtitle: "Product Price Tracking & Market Intelligence Platform",
-  description:
-  "Tracks product prices across multiple stores and shows price history, deal alerts, and market trends.",
-  image: "/images/nexprice.webp",
-  category: "Full-Stack",
-  tags: [
-    "Next.js",
-    "Supabase",
-    "PostgreSQL",
-    "Firecrawl",
-    "Recharts",
-    "Tailwind CSS",
-  ],
-  github: "https://github.com/AbhishekAdiga05/NexPrice",
-  live: "https://getnexprice.vercel.app/",
-  number: "03",
-},
+    title: "TaskPilot",
+    subtitle: "AI-Powered Task Management Assistant",
+    description:
+      "An AI-powered task management chatbot that lets users create, update, filter, and manage tasks through natural conversations, with conversational memory, productivity analytics, safe deletion, and intelligent task prioritization.",
+    image: "/images/AI Task mgmt.png",
+    category: "AI",
+    tags: [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "Streamlit",
+      "Groq",
+      "SQLite",
+    ],
+    github: "https://github.com/AbhishekAdiga05/TaskPilot.git",
+    live: "http://taskpilot-app.streamlit.app",
+    number: "03",
+  },
+  {
+    title: "DocPilot",
+    subtitle: "AI-Powered Documentation Agent",
+    description:
+      "Analyzes source code and generates README files, API docs, docstrings, and code walkthroughs across multiple languages.",
+    image: "/images/docpilot.png",
+    category: "AI",
+    tags: [
+      "Python",
+      "LangChain",
+      "Streamlit",
+      "Groq",
+      "LLaMA 3.3",
+      "AST",
+      "Generative AI",
+    ],
+    github: "https://github.com/AbhishekAdiga05/DocPilot.git",
+    live: "https://docpilotai.streamlit.app/",
+    number: "02",
+    featured: true,
+  },
   {
     title: "Aither",
     subtitle: "AI-Powered Multi-Model Chat Platform",
@@ -122,41 +189,108 @@ export const featuredProjects = [
     image: "/images/Aither.png",
     category: "AI",
     tags: [
+      "Hugging Face",
       "Next.js",
       "TypeScript",
       "Prisma",
       "PostgreSQL",
-      "Hugging Face",
       "Tailwind CSS",
     ],
     github: "https://github.com/AbhishekAdiga05/NeonChat",
     live: "https://aither-chat.vercel.app/",
-    number: "02",
+    number: "04",
   },
+];
+
+export const fullStackProjects: Project[] = [
   {
-    title: "CodeForge",
-    subtitle: "Full-Stack DSA Practice Platform",
+    title: "StemNet",
+    subtitle: "Stem Cell Donor Matching & Healthcare Management Platform",
     description:
-      "A coding practice platform where you can solve problems, run code online, and track your progress over time.",
-    image: "/images/codeforge.webp",
+      "A full-stack healthcare platform for donor-patient matching, medical record management, transplant coordination, and an AI-powered assistant using RAG.",
+    image: "/images/stemnet.png",
     category: "Full-Stack",
     tags: [
       "Next.js",
       "React",
-      "Prisma",
+      "Node.js",
       "PostgreSQL",
-      "Judge0 API",
+      "RAG",
+      "Gemini AI",
+      "Docker",
+    ],
+    github: "https://github.com/Vijeth-Kumar-18/StemNet.git",
+    live: "https://stemnet.vercel.app/",
+    number: "05",
+    featured: true,
+  },
+  {
+    title: "NexPrice",
+    subtitle: "Product Price Tracking & Market Intelligence Platform",
+    description:
+      "Tracks product prices across multiple stores and shows price history, deal alerts, and market trends.",
+    image: "/images/nexprice.webp",
+    category: "Full-Stack",
+    tags: [
+      "Next.js",
+      "Supabase",
+      "PostgreSQL",
+      "Firecrawl",
+      "Recharts",
+      "Tailwind CSS",
+    ],
+    github: "https://github.com/AbhishekAdiga05/NexPrice",
+    live: "https://getnexprice.vercel.app/",
+    number: "06",
+    featured: true,
+  },
+  {
+    title: "Syncverse",
+    subtitle: "AI-Powered Collaborative Code Editor",
+    description:
+      "A collaborative code editor with real-time sync, AI-assisted code review, whiteboarding, multi-language execution, and built-in chat.",
+    image: "/images/syncverse.webp",
+    category: "Full-Stack",
+    tags: [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Socket.io",
+      "Yjs",
+      "Monaco Editor",
+      "OpenRouter",
+      "Judge0",
+      "tldraw",
       "Clerk",
     ],
-    github: "https://github.com/AbhishekAdiga05/CodeForge",
-    live: "https://codeforge-neon.vercel.app/",
-    number: "02",
+    github: "https://github.com/AbhishekAdiga05/SyncVerse.git",
+    live: "https://pairverse-hpp9.onrender.com/",
+    number: "07",
   },
-  
-];
-
-export const otherProjects = [
   {
+    title: "Cogniva",
+    subtitle: "Companion Platform for Elderly Care",
+    description:
+      "An accessibility-focused companion app that helps elderly users manage daily reminders, brain activities, progress, and voice interactions, while giving caregivers a dedicated dashboard to monitor activity and alerts.",
+    image: "/images/cogniva.webp",
+    category: "Full-Stack",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Tailwind CSS",
+      "Zod",
+      "Web Speech API",
+      "PWA",
+      "Vercel",
+    ],
+    github: "https://github.com/AbhishekAdiga05/cogniva",
+    live: "https://cogniva-eight.vercel.app/",
+    number: "08",
+  },
+    {
     title: "SafeCast",
     subtitle: "Cybersecure E-Voting System",
     description:
@@ -174,115 +308,9 @@ export const otherProjects = [
     live: "https://safecasts.netlify.app",
     number: "04",
   },
-  {
-  title: "ChatVerse",
-  subtitle: "Real-Time Messaging Platform",
-  description:
-    "Real-time messaging app with authentication, online status indicators, media sharing, and Socket.io-based architecture.",
-  image: "/images/chatapp.webp",
-  category: "Full-Stack",
-  tags: [
-    "React",
-    "Node.js",
-    "MongoDB",
-    "Socket.io",
-    "JWT",
-    "Cloudinary",
-    "Zustand",
-    "Tailwind CSS",
-  ],
-  github: "https://github.com/AbhishekAdiga05/ChatVerse",
-  live: "https://realtime-chat-app-vulu.onrender.com",
-  number: "05",
-},
-{
-  title: "Syncverse",
-  subtitle: "AI-Powered Collaborative Code Editor",
-  description:
-    "A collaborative code editor with real-time sync, AI-assisted code review, whiteboarding, multi-language execution, and built-in chat.",
-  image: "/images/syncverse.webp",
-  category: "AI",
-  tags: [
-    "React",
-    "Node.js",
-    "MongoDB",
-    "Socket.io",
-    "Yjs",
-    "Monaco Editor",
-    "OpenRouter",
-    "Judge0",
-    "tldraw",
-    "Clerk",
-  ],
-  github: "https://github.com/AbhishekAdiga05/SyncVerse.git",
-  live: "https://pairverse-hpp9.onrender.com/",
-  number: "06",
-},
-{
-  title: "DocPilot",
-  subtitle: "AI-Powered Documentation Agent",
-  description:
-    "Analyzes source code and generates README files, API docs, docstrings, and code walkthroughs across multiple languages.",
-  image: "/images/docpilot.png",
-  category: "AI",
-  tags: [
-    "Python",
-    "Streamlit",
-    "LangChain",
-    "Groq",
-    "LLaMA 3.3",
-    "AST",
-    "Generative AI",
-  ],
-  github: "https://github.com/AbhishekAdiga05/DocPilot.git",
-  live: "https://docpilotai.streamlit.app/",
-  number: "07",
-},
-{
-  title: "Tandoor Kitchen",
-  subtitle: "Premium Restaurant Web Experience",
-  description:
-    "A restaurant website with categorized menus, photo galleries, customer reviews, and a reservation system.",
-  image: "/images/tandoor-kitchen.png",
-  category: "Full-Stack",
-  tags: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Framer Motion",
-    "REST API",
-    "Google Maps API",
-    "Vercel",
-  ],
-  github: "https://github.com/isdc-sahyadri/Tandoor-Website.git",
-  live: "https://tandoor-kitchen.vercel.app/",
-  number: "08",
-},
-{
-  title: "Cogniva",
-  subtitle: "Companion Platform for Elderly Care",
-  description:
-    "An accessibility-focused companion app that helps elderly users manage daily reminders, brain activities, progress, and voice interactions, while giving caregivers a dedicated dashboard to monitor activity and alerts.",
-  image: "/images/cogniva.webp",
-  category: "Full-Stack",
-  tags: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "PostgreSQL",
-    "Prisma",
-    "Tailwind CSS",
-    "Zod",
-    "Web Speech API",
-    "PWA",
-    "Vercel",
-  ],
-  github: "https://github.com/AbhishekAdiga05/cogniva",
-  live: "https://cogniva-eight.vercel.app/",
-  number: "09",
-},
 ];
+
+export const allProjects: Project[] = [...aiProjects, ...fullStackProjects];
 
 export const certifications = [
   {
@@ -384,7 +412,7 @@ export const contactInfo = {
   leetcode: "#",
   location: "Udupi, Karnataka, India",
   description:
-    "Open to collabs, internships, and discussions about full-stack development, AI tools, or tech in general.",
+    "Open to collaborations, AI engineering internships, and discussions on Agentic AI, LLM applications, RAG systems, and software development.",
   responseTime: "Usually within 24 hours.",
 };
 

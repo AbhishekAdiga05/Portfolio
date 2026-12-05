@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Github, ExternalLink, X } from "lucide-react";
-import { featuredProjects, otherProjects } from "../../data/portfolio-data";
+import { aiProjects, fullStackProjects, type Project } from "../../data/portfolio-data";
 import { ScrollReveal } from "../components/ui/ScrollReveal";
 import { Seo } from "../components/Seo";
 
-function ProjectModal({ project, onClose }: { project: typeof featuredProjects[0]; onClose: () => void }) {
+function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -81,12 +81,15 @@ function ProjectModal({ project, onClose }: { project: typeof featuredProjects[0
   );
 }
 
-function ProjectCard({ p, i, onClick }: { p: typeof featuredProjects[0]; i: number; onClick: () => void }) {
+function ProjectCard({ p, i, onClick, emphasis = false }: { p: Project; i: number; onClick: () => void; emphasis?: boolean }) {
   return (
     <ScrollReveal delay={i * 0.05} className="h-full">
       <div
         className="group relative rounded-[24px] overflow-hidden cursor-pointer flex flex-col h-full"
-        style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
+        style={{
+          background: emphasis ? "rgba(124,108,244,0.03)" : "rgba(255,255,255,0.02)",
+          border: emphasis ? "1px solid rgba(124,108,244,0.18)" : "1px solid rgba(255,255,255,0.06)",
+        }}
         onClick={onClick}
       >
         <div className="relative overflow-hidden aspect-[16/10]">
@@ -147,8 +150,7 @@ function ProjectCard({ p, i, onClick }: { p: typeof featuredProjects[0]; i: numb
 }
 
 export function ProjectsPage() {
-  const [selectedProject, setSelectedProject] = useState<typeof featuredProjects[0] | null>(null);
-  const [active, setActive] = useState<"All" | "Full-Stack" | "AI">("All");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Lock background scroll + close on Escape while the modal is open (mobile:
   // prevents the page scrolling behind the full-screen overlay).
@@ -166,63 +168,71 @@ export function ProjectsPage() {
     };
   }, [selectedProject]);
 
-  const allProjects = [...featuredProjects, ...otherProjects];
-  const byNumber = (a: typeof featuredProjects[0], b: typeof featuredProjects[0]) => Number(a.number) - Number(b.number);
-  const visible = allProjects
-    .filter((p) => {
-      if (active === "All") return true;
-      return p.category === active || p.category.includes(active);
-    })
-    .sort(byNumber);
-
   return (
     <div className="min-h-screen pt-20 pb-24 px-5 sm:px-6">
       <Seo
         title="Projects"
-        description="A selection of full-stack and AI projects I've built — product trackers, AI chat platforms, DSA tools, and more."
+        description="AI engineering and full-stack projects — RAG systems, LangGraph agents, LLM applications, and web platforms."
       />
       <div className="relative max-w-7xl mx-auto">
         <ScrollReveal>
           <h1 className="mb-4" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}>Projects</h1>
-          <p className="text-base sm:text-lg mb-10 max-w-2xl" style={{ color: "var(--foreground-secondary)", lineHeight: 1.7 }}>
-            Some of the projects I've built while learning, experimenting, and trying out new technologies.
+          <p className="text-base sm:text-lg mb-14 max-w-2xl" style={{ color: "var(--foreground-secondary)", lineHeight: 1.7 }}>
+            Organized into AI systems and full-stack web applications — from RAG pipelines and agentic workflows to production web platforms.
           </p>
         </ScrollReveal>
 
-        <div
-          role="tablist"
-          aria-label="Project category"
-          className="inline-flex items-center gap-1 p-1 rounded-full mb-10"
-          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
-        >
-          {[
-            { key: "All", label: "All" },
-            { key: "Full-Stack", label: "Full Stack" },
-            { key: "AI", label: "AI Projects" },
-          ].map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              role="tab"
-              aria-selected={active === c.key}
-              onClick={() => setActive(c.key as "All" | "Full-Stack" | "AI")}
-              className="h-10 px-5 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200"
-              style={
-                active === c.key
-                  ? { background: "rgba(124,108,244,0.16)", color: "var(--primary)", border: "1px solid rgba(124,108,244,0.35)" }
-                  : { color: "var(--foreground-muted)", border: "1px solid transparent" }
-              }
+        {/* AI Projects */}
+        <section className="mb-20">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4" style={{ borderBottom: "1px solid rgba(124,108,244,0.2)" }}>
+            <div className="flex items-center gap-3">
+              <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--primary)" }}>
+                01
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
+                AI Projects
+              </h2>
+            </div>
+            <span
+              className="font-mono-label text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-full"
+              style={{ background: "rgba(124,108,244,0.12)", color: "var(--primary)", border: "1px solid rgba(124,108,244,0.28)" }}
             >
-              {c.label}
-            </button>
-          ))}
-        </div>
+              {aiProjects.length} Projects · LLMs, RAG & Agents
+            </span>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.title} p={p} i={i} onClick={() => setSelectedProject(p)} />
-          ))}
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {aiProjects.map((p, i) => (
+              <ProjectCard key={p.title} p={p} i={i} onClick={() => setSelectedProject(p)} emphasis />
+            ))}
+          </div>
+        </section>
+
+        {/* Full-Stack Projects */}
+        <section>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="flex items-center gap-3">
+              <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--foreground-muted)" }}>
+                02
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
+                Full-Stack Projects
+              </h2>
+            </div>
+            <span
+              className="font-mono-label text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-full"
+              style={{ background: "rgba(255,255,255,0.035)", color: "var(--foreground-muted)", border: "1px solid rgba(255,255,255,0.08)" }}
+            >
+              {fullStackProjects.length} Projects · Web Applications
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {fullStackProjects.map((p, i) => (
+              <ProjectCard key={p.title} p={p} i={i} onClick={() => setSelectedProject(p)} />
+            ))}
+          </div>
+        </section>
       </div>
 
       <AnimatePresence>

@@ -66,12 +66,12 @@ export function HeroSection() {
   const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
   const spotlightBackground = useMotionTemplate`radial-gradient(400px circle at ${springX}px ${springY}px, rgba(124, 108, 244, 0.05), transparent 80%)`;
 
-  const roles = [
-    "Full-Stack Developer",
-    "AI Tools Enthusiast",
-    "Open Source Contributor",
-    "ISE Student"
-  ];
+ const roles = [
+  "Full-Stack Developer",
+  "Generative AI Enthusiast",
+  "AI Agent Builder",
+  "ISE Student"
+];
 
   useEffect(() => {
     if (prefersReducedMotion || !roleVisible) return;
@@ -161,6 +161,19 @@ export function HeroSection() {
       style={{ background: "transparent", minHeight: "100svh" }}
       onMouseMove={handleMouseMove}
     >
+      {/* Subtle editorial grid backdrop, radially masked so edges dissolve cleanly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 80%)",
+        }}
+      />
+
       {/* Dynamic Mouse Spotlight */}
       {!prefersReducedMotion && (
         <motion.div

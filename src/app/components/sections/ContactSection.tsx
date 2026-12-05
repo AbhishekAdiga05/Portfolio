@@ -40,8 +40,9 @@ export function ContactSection() {
           {/* Left Column: Heading and Info */}
           <div className="flex flex-col items-start text-left">
 <SectionHeading
+              eyebrow="05 · Get In Touch"
               title="Contact"
-              description="I'm looking for opportunities where I can build, learn, and work with great people. Have something in mind? I'd love to hear from you."
+              description="Looking for opportunities to build practical AI applications, agentic workflows, and software systems. Have a project or role in mind? Let's connect."
             />
 
             <ScrollReveal delay={0.15}>

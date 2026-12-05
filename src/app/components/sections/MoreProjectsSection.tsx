@@ -1,9 +1,9 @@
-﻿import { Github, ExternalLink } from "lucide-react";
-import { otherProjects } from "../../../data/portfolio-data";
+import { Github, ExternalLink } from "lucide-react";
+import { fullStackProjects, type Project } from "../../../data/portfolio-data";
 import { ScrollReveal } from "../ui/ScrollReveal";
 import { Button } from "../ui/Button";
 
-function ProjectCard({ p, i }: { p: typeof otherProjects[0]; i: number }) {
+function ProjectCard({ p, i }: { p: Project; i: number }) {
   return (
     <ScrollReveal delay={i * 0.06} className="h-full">
       <div className="group flex flex-col h-full">
@@ -59,7 +59,7 @@ function ProjectCard({ p, i }: { p: typeof otherProjects[0]; i: number }) {
 }
 
 export function MoreProjectsSection() {
-  if (otherProjects.length === 0) return null;
+  if (fullStackProjects.length === 0) return null;
 
   return (
     <section className="pb-24 px-5 sm:px-6">
@@ -69,7 +69,7 @@ export function MoreProjectsSection() {
           style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)" }}
         />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {otherProjects.map((p, i) => (
+          {fullStackProjects.map((p, i) => (
             <ProjectCard key={p.title} p={p} i={i} />
           ))}
         </div>

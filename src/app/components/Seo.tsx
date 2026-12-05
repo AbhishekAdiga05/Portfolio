@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
 const SITE_URL = "https://abhishekadiga.dev";
-const DEFAULT_TITLE = "Abhishek Adiga — Full-Stack Developer & AI Enthusiast";
+const DEFAULT_TITLE = "Abhishek Adiga — Full-Stack & Aspiring Agentic AI Developer";
 const DEFAULT_DESCRIPTION =
-  "Full-stack developer building web apps with React, Next.js, TypeScript, and AI integrations. B.Tech ISE @ Sahyadri CEM.";
+  "Full-Stack Developer and Aspiring Agentic AI Developer building web applications, RAG systems, and LLM-powered workflows. B.Tech ISE @ Sahyadri CEM.";
 
 type SeoProps = {
   title?: string;

@@ -53,6 +53,7 @@ export function ExperienceSection() {
     <section id="experience" className="py-24 sm:py-32 px-5 sm:px-6 relative">
       <div className="max-w-4xl mx-auto">
 <SectionHeading 
+          eyebrow="02 · Experience"
           title="Experience" 
           
         />
